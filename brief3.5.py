@@ -12,3 +12,9 @@ print(len(lecteurs))
 print(len(emprunts["date_emprunt"]))
 
 # 3)
+lecteurs_name = lecteurs.merge(emprunts, left_on="id", right_on="lecteur_id")
+print(lecteurs_name)
+lecteurs_by_emprunts= lecteurs_name.groupby("nom").size()
+print(lecteurs_by_emprunts)
+
+# 4)
